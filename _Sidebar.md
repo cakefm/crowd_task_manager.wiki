@@ -8,3 +8,4 @@
   * [How tasks are distributed](https://github.com/cakefm/crowd_task_manager/wiki/Managing-crowdsourcing-tasks#how-tasks-are-distributed)
 * [Assessing crowd judgements](https://github.com/cakefm/crowd_task_manager/wiki/Assessing-crowd-judgements)
 * [Creating crowd-generated MEI scores](https://github.com/cakefm/crowd_task_manager/wiki/Assembling-crowd-generated-content-into-MEI-music-score)
+* [API](https://github.com/cakefm/crowd_task_manager/wiki/API)
