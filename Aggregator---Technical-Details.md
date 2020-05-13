@@ -6,7 +6,7 @@ This article is a write-up of the technical details of the aggregator modules, w
 blabla
 
 ## XML Aggregator
-The XML aggregator is a culmination of multiple algorithms that work together to build the best possible XML tree given some responses. It consists of the following parts:
+The XML aggregator is a culmination of multiple algorithms that work together to approximate the best possible XML tree given some responses. It consists of the following parts:
 - Node distance function
 - Pairwise sequence alignment algorithm
 - Pairwise tree alignment algorithm
@@ -25,7 +25,14 @@ Next up in the dependency chain, we have the sequence alignment algorithm, which
 The actual implementation is slightly different from the one presented on Wikipedia, since this one scores based on similarity, while we actually use a distance function instead. So our algorithm tries to minimize the "score" instead of maximizing it. In addition, our algorithm trims potential gaps that may appear at the beginning and at the end, to ensure that the outputted sequence has length max(|A|, |B|), with A and B being the input sequences. Finally, our algorithm also returns the final minimized distance between the two sequences, which is mainly useful for verification and testing purposes. Below is a short overview of how the Needleman-Wunsch algorithm works.
 
 #### Needleman-Wunsch overview
-Needleman-Wunsch is a dynamic programming algorithm that aligns two sequences by checking the possible different alignments and scoring them based on a similarity (or distance) function. The way such an alignment works, is by introducing gaps in either sequences. Since we are dealing with a sequence of XML nodes, such a gap is represented by a "gap node" (`<gap/>`) in our case.
+Needleman-Wunsch is an exact dynamic programming algorithm that aligns two sequences by checking the possible different alignments and scoring them based on a similarity (or distance) function. The way such an alignment works, is by introducing gaps in either sequences (since we are dealing with a sequence of XML nodes, such a gap is represented by a `<gap/>` in our case). In order to find the best alignment, it needs to find all possible "shifts" of the sequences compared to one another, but naturally this will create many alignments solutions, and this is where the "dynamic programming" part comes in, as it makes use of a table to store already determined alignment distances. The algorithm identifies three possible events as it visits the nodes in both sequences:
+- Match: the distance between the two nodes is 0
+- Insertion: the distance between the two nodes is non-zero, a gap is introduced in sequence `B`
+- Deletion: the distance between the two nodes is non-zero, a gap is introduced in sequence `A`
+Naturally, the last two events are quite similar. The table is built in a way that corresponds to these three events and the two sequences: on the two axis we have sequence `A` and sequence `B`, and an index at `[i, j]` represents a shift of `i - j` starting at character `A[i]`, with the empty space being filled with gap elements.
+
+
+ When rebuilding the optimally aligned sequences, the algorithm starts at the bottom right of the table. It then either moves left, left+up, or up, depending on which of insertion, match or deletion generate the lowest additional distance.
 
 ## Future Work
 blabla
