@@ -26,9 +26,9 @@ The actual implementation is slightly different from the one presented on Wikipe
 
 #### Needleman-Wunsch overview
 Needleman-Wunsch is an exact dynamic programming algorithm that aligns two sequences by checking the possible different alignments and scoring them based on a similarity (or distance) function. The way such an alignment works, is by introducing gaps in either sequences (since we are dealing with a sequence of XML nodes, such a gap is represented by a `<gap/>` in our case). In order to find the best alignment, it needs to find all possible "shifts" of the sequences compared to one another, but naturally this will create many alignments solutions, and this is where the "dynamic programming" part comes in, as it makes use of a table to store already determined alignment distances. The algorithm identifies three possible events as it visits the nodes in both sequences:
-- Match: the distance between the two nodes is 0
-- Insertion: the distance between the two nodes is non-zero, a gap is introduced in sequence `B`
-- Deletion: the distance between the two nodes is non-zero, a gap is introduced in sequence `A`
+- **Match**: the distance between the two nodes is 0
+- **Insertion**: the distance between the two nodes is non-zero, a gap is introduced in sequence `B`
+- **Deletion**: the distance between the two nodes is non-zero, a gap is introduced in sequence `A`
 
 Naturally, the last two events are quite similar. Introducing a gap has a cost associated with it. The algorithm considers a trade-off between the cost of a mismatch (a non-zero node distance) and the cost of inserting a gap, and the dynamic programming table is built with this in mind. The two axis represent sequence `A` and sequence `B`, hence the table has shape `(|A|, |B|)`. Each `i, j` entry in the table corresponds to a minimum distance event choice at that point in the two sequences. If you consider the leftmost column or top row, they both represent a full shift of one sequence compared to the other, with the `i` respectively `j` value determining the amount of shift of `A` respectively `B`. Thinking about it, this makes sense, because these row and column represent a gap at the beginning of the sequences, and they are initialized as such, with `index * gap cost`. After this, the entries are filled as above.
 
