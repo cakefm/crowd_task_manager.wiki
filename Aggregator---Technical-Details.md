@@ -41,6 +41,7 @@ Since we are dealing with trees instead of sequences, we will need more than jus
 3. For every pair of children in the aligned sequences perform 1. again recursively
 4. Return the distance
 
+This is the part that will turn it into an approximation rather than a global optimum, because a misalignment further down the tree will not propagate back to decisions made earlier in the tree.
 
 ### Multiple tree alignment algorithm
 
