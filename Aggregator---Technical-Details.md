@@ -13,14 +13,15 @@ The XML aggregator is a culmination of multiple algorithms that work together to
 - Multiple tree alignment algorithm
 - Tree builder with node consensus voting
 
-We will go over these in order, but before doing that, a motivation on why such a "complicated" solution is chosen above others is given.
+We will go over these in order, but before doing that, a motivation on why we should use such a "complicated" solution.
 
 ### Motivation
 Why do we need all these algorithms to merge some XML? Well, there are a couple of points that play a role here:
-- **Semantic correctness:** XML is a data structure that exists for a long time now: many parsing solutions exist for it. The semantically correct way to parse XML is in the form of a tree. Doing this allows one to easily query the data and preserve the data structure's integrity while modifying it.
-- **Standardization:** this code will be used for merging user responses, but also for aligning partial MEI score information to an MEI skeleton, since the needs for these two features have significant overlap. In fact, the code will define a standard across the entire project for dealing with XML node/sequence/tree distances and XML sequence/tree alignments.
-
-Being able to align multiple XML trees and sequences is necessary in order to reasonably be able to compare user submissions, since we need a good enough correspondence between every node, as the responses may not always have the same length, or exact the same contents. Moreover, we're dealing with sequences here, meaning that the order of the XML nodes (representing musical elements) is of importance, which makes sequence alignment a very suitable approach. As a bonus, this alignment algorithm will also allow us to fill an MEI skeleton with existing score info. Another big benefit of using a sequence alignment algorithm is that it naturally defines a distance between two sequences, which can be used for testing or other useful features. Finally, these algorithms allow us to build a final tree node-by-node, which allows us to consider parts of different user submissions.
+- XML is a data structure that exists for a long time now: many parsing solutions exist for it. The semantically correct way to parse XML is in the form of a tree. Doing this allows one to easily query the data and preserve the data structure's integrity while modifying it.
+- This code will be used for merging user responses, but also for aligning partial MEI score information to an MEI skeleton, since the needs for these two features have significant overlap. In fact, the code will define a standard across the entire project for dealing with XML node/sequence/tree distances and XML sequence/tree alignments.
+- Being able to align multiple XML trees and sequences is necessary in order to reasonably be able to compare user submissions, since we need a good enough correspondence between every node, as the responses may not always have the same length, or exact the same contents. 
+- We're dealing with sequences here, meaning that the order of the XML nodes (representing musical elements) is of importance, which makes sequence alignment a very suitable approach. Another big benefit of using a sequence alignment algorithm is that it naturally defines a distance between two sequences, which can be used for testing or other useful features. 
+- Finally, since we parse the underlying structure correctly, these algorithms allow us to build a final tree node-by-node, which allows us to consider different parts of multiple alignment candidates individually.
 
 
 
