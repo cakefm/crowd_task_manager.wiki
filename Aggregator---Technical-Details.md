@@ -13,7 +13,15 @@ The XML aggregator is a culmination of multiple algorithms that work together to
 - Multiple tree alignment algorithm
 - Tree builder with node consensus voting
 
-We will go over these in order.
+We will go over these in order, but before doing that, a motivation on why such a "complicated" solution is chosen above others is given.
+
+### Motivation
+Why do we need all these algorithms to merge some XML? Well, there are a couple of points that play a role here:
+- **Semantic correctness:** XML is a data structure that exists for a long time now: many parsing solutions exist for it. The semantically correct way to parse XML is in the form of a tree. Doing this allows one to easily query the data and preserve the data structure's integrity while modifying it.
+- **Standardization:** this code will be used for merging user responses, but also for aligning partial MEI score information to an MEI skeleton, since the needs for these two features have significant overlap. In fact, the code will define a standard across the entire project for dealing with XML node/sequence/tree distances and XML sequence/tree alignments.
+Being able to align multiple XML trees and sequences is necessary in order to reasonably be able to compare user submissions, since we need a good enough correspondence between every node, as the responses may not always have the same length, or exact the same contents. Moreover, we're dealing with sequences here, meaning that the order of the XML nodes (representing musical elements) is of importance, which makes sequence alignment a very suitable approach. As a bonus, this alignment algorithm will also allow us to fill an MEI skeleton with existing score info. Another big benefit of using a sequence alignment algorithm is that it naturally defines a distance between two sequences, which can be used for testing or other useful features. Finally, these algorithms allow us to build a final tree node-by-node, which allows us to consider parts of different user submissions.
+
+
 
 ### Node distance function
 The node distance function sits at the very bottom of the dependency chain: it is used in all of the other algorithms to determine the distance (not the similarity!) between two XML nodes. The implementation of this function can vary, and the default function to use can be overridden in the other algorithms, which is useful for testing. The default implementation scores the distance between two nodes based on differences in: tag name, attribute names, attribute values. A differing tag name will yield the biggest penalty (10). For the attributes, it will take the symmetric difference **D** between the sets of attribute names of both nodes and add a penalty based on the size of this set (4 * |**D**|). For the attributes in the intersection **I** of the two sets, it will compare the values and add a penalty if the value mismatches (2). These values may be subject to change based on the performance of the algorithms that use it.
