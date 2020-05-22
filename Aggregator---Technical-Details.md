@@ -22,7 +22,7 @@ Why do we need all these algorithms to merge some XML? Well, there are a couple 
 - Being able to align multiple XML trees and sequences is necessary in order to reasonably be able to compare user submissions, since we need a good enough correspondence between every node, as the responses may not always have the same length, or exact the same contents. 
 - The child nodes of some node form a sequence, meaning that the order of the XML nodes (representing musical elements) is of importance, which makes sequence alignment a very suitable approach. Another big benefit of using a sequence alignment algorithm is that it naturally defines the distance between two sequences, which gives us a more precise definition of the distance between two sequences, namely the distance between their aligned counterparts
 - Since we parse the underlying structure correctly, these algorithms allow us to build a final tree node-by-node, which allows us to consider different parts of multiple alignment candidates (e.g. user submissions) individually.
-- Finally, this approach is modular: we can use different distance functions to change how the alignment takes place, different consensus methods to change how the final tree is built up, and perhaps even different alignment methods.
+- Finally, this approach is modular: we can use different distance functions to change what is prioritized for alignment, different consensus methods to change how the final tree is built up, and perhaps even different alignment methods.
 
 
 
