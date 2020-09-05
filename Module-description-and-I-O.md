@@ -3,7 +3,7 @@
 On this page, a technical description will be given for each module, useful for the programmer who wants to work with or extend the system. For every module all inputs/pre-conditions and outputs/post-conditions will be described. Since every module is a separate Python instance, the post-conditions mostly involve changes to either the file system or the databases. Along with that, a brief description will be given of the structure and purpose of the module. For the message queues, all inputs and outputs will be JSON. Everything between `<>` is a placeholder. The names used for the queues and the collections correspond to the keys used in the (refactored) config file. Hence, collection are prefaced with `col_` and queues with `mq_`.
 
 ## PDF to MEI
-This module is responsible for converting a PDF into separate images and then using these images to create an MEI skeleton, using a measure detection algorithm. This is essentially the starting point of the whole pipeline. The format produced by the measure detector will be described in <TODO>.
+This module is responsible for converting a PDF into separate images and then using these images to create an MEI skeleton, using a measure detection algorithm. This is essentially the starting point of the whole pipeline. The format produced by the measure detector will be described in `<TODO>`.
 
 ### Message Queue
 #### Input
