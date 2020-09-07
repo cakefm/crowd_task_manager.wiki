@@ -10,14 +10,14 @@ This module is responsible for converting a PDF into separate images and then us
 ### Message Queue
 #### Input
 > `mq_new_item`
-> ```json
+> ```
 > {
 >     "_id":      <ID of entry to process in 'col_sheet'>
 > }
 > ```
 #### Output
 > `mq_omr_planner_status`
-> ```json
+> ```
 > {
 >     "_id":      <ID of entry to process in 'col_sheet'>,
 >     "module":   <Name of module>,
