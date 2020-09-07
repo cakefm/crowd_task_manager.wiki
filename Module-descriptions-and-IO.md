@@ -27,12 +27,10 @@ This module is responsible for converting a PDF into separate images and then us
 ```
 ### Database
 **READ:** Reads one from `col_sheet`, corresponding to the ID obtained from `mq_new_item`.
-
 **WRITE:** Updates read entry from `col_sheet` with path to images, and then again with path to MEI.
 
 ### File system
 **Read:** PDF at the path stored in the read entry from `col_sheet`.
-
 **Write:** A skeleton MEI file at `../<SHEET NAME>/whole/skeleton.mei`, and images corresponding to the PDF pages in `../<SHEET NAME>/pages/`.
 
 
