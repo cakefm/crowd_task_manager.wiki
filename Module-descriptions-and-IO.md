@@ -66,7 +66,7 @@ The aligner takes the produced MEI skeleton, and either does nothing, or, when g
 - **Write:** N/A
 
 ### File system
-- **Read:** MEI skeleton located in the `../<SHEET NAME>/whole/` folder. If a non-empty list of partial MEI files is given, it will also read these, in the same location as the skeleton.
+- **Read:** MEI skeleton located at `../<SHEET NAME>/whole/skeleton.mei`. If a non-empty list of partial MEI files is given, it will also read these, in the same location as the skeleton.
 - **Write:** An aligned MEI file at `../<SHEET NAME>/whole/aligned.mei`.
 
 
@@ -77,11 +77,10 @@ The slicer takes the aligned MEI, and generates the basic units all tasks will u
 
 ### Message Queue
 #### Input
-> `sheet_queue_name`
+> `mq_slicer`
 > ```
 > {
 >     "name":      <name of the sheet, as stored in 'col_sheet'>,
->     "partials":  <list with file names of the MEI files to align to the skeleton, including extension>
 > }
 > ```
 #### Output
@@ -96,9 +95,9 @@ The slicer takes the aligned MEI, and generates the basic units all tasks will u
 > ```
 ### Database
 
-- **Read:** Reads one from `col_sheet`, corresponding to the name obtained from `mq_aligner`, in order to retrieve the `_id` field.
-- **Write:** N/A
+- **Read:** N/A
+- **Write:** One database entry for every slice made in `col_slice`, and one database entry for the score in `col_score`.
 
 ### File system
-- **Read:** MEI skeleton located in the `../<SHEET NAME>/whole/` folder. If a non-empty list of partial MEI files is given, it will also read these, in the same location as the skeleton.
-- **Write:** An aligned MEI file at `../<SHEET NAME>/whole/aligned.mei`.
+- **Read:** aligned MEI located at `../<SHEET NAME>/whole/aligned.mei`.
+- **Write:** Images for the various slices in `../<SHEET NAME>/slices/`.
