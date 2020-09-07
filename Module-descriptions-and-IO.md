@@ -8,23 +8,23 @@ For the pipeline modules all inputs/pre-conditions and outputs/post-conditions w
 This module is responsible for converting a PDF into separate images and then using these images to create an MEI skeleton, using a measure detection algorithm. This is essentially the starting point of the whole pipeline. The format produced by the measure detector will be described in `<TODO>`.
 
 ### Message Queue
-#### Input
-`mq_new_item`
-```
-{
-    "_id":      <ID of entry to process in 'col_sheet'>
-}
-```
+> #### Input
+> `mq_new_item`
+> ```
+> {
+>     "_id":      <ID of entry to process in 'col_sheet'>
+> }
+> ```
 #### Output
-`mq_omr_planner_status`
-```
-{
-    "_id":      <ID of entry to process in 'col_sheet'>,
-    "module":   <Name of module>,
-    "status":   <Either "complete" or "failed">,
-    "name":     <Name of the sheet, for convenience>
-}
-```
+> `mq_omr_planner_status`
+> ```
+> {
+>     "_id":      <ID of entry to process in 'col_sheet'>,
+>     "module":   <Name of module>,
+>     "status":   <Either "complete" or "failed">,
+>     "name":     <Name of the sheet, for convenience>
+> }
+> ```
 ### Database
 
 - **Read:** Reads one from `col_sheet`, corresponding to the ID obtained from `mq_new_item`.
