@@ -43,33 +43,28 @@ The aligner takes the produced MEI skeleton, and either does nothing, or, when g
 
 ### Message Queue
 #### Input
-`mq_aligner`
-```
-{
-    "name":      <name of the sheet, as stored in 'col_sheet'>,
-    "partials":  <list with file names of the MEI files to align to the skeleton, including extension>
-}
-```
+> `mq_aligner`
+> ```
+> {
+>     "name":      <name of the sheet, as stored in 'col_sheet'>,
+>     "partials":  <list with file names of the MEI files to align to the skeleton, including extension>
+> }
+> ```
 #### Output
-`mq_omr_planner_status`
-```
-{
-    "_id":      <ID of entry to process in 'col_sheet'>,
-    "module":   <Name of module>,
-    "status":   <Either "complete" or "failed">,
-    "name":     <Name of the sheet, for convenience>
-}
-```
+> `mq_omr_planner_status`
+> ```
+> {
+>     "_id":      <ID of entry to process in 'col_sheet'>,
+>     "module":   <Name of module>,
+>     "status":   <Either "complete" or "failed">,
+>     "name":     <Name of the sheet, for convenience>
+> }
+> ```
 ### Database
-#### Read
-Reads one from `col_sheet`, corresponding to the name obtained from `mq_aligner`, in order to retrieve the `_id` field.
 
-#### Write
-N/A
+- **Read:** Reads one from `col_sheet`, corresponding to the name obtained from `mq_aligner`, in order to retrieve the `_id` field.
+- **Write:** N/A
 
 ### File system
-#### Read
-MEI skeleton located in the `../<SHEET NAME>/whole/` folder. If a non-empty list of partial MEI files is given, it will also read these, in the same location as the skeleton.
-
-#### Write
-An aligned MEI file at `../<SHEET NAME>/whole/aligned.mei`.
+- **Read:** MEI skeleton located in the `../<SHEET NAME>/whole/` folder. If a non-empty list of partial MEI files is given, it will also read these, in the same location as the skeleton.
+- **Write:** An aligned MEI file at `../<SHEET NAME>/whole/aligned.mei`.
