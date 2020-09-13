@@ -101,3 +101,36 @@ The slicer takes the aligned MEI, and generates the basic units all tasks will u
 ### File system
 - **Read:** aligned MEI located at `../<SHEET NAME>/whole/aligned.mei`.
 - **Write:** Images for the various slices in `../<SHEET NAME>/slices/`.
+
+
+## Score Rebuilder (`score_rebuilder`)
+The score rebuilder takes the aggregated MEI snippets from user responses and updates the score with this new information, by putting it under the right measure in the score MEI, updating the file in the process.
+
+### Message Queue
+#### Input
+> `mq_score_rebuilder`
+> ```
+> {
+>     "name":      <name of the sheet, as stored in 'col_sheet'>,
+>     "task_id":   <ID of the task from which we want to obtain the aggregated data/result>
+> }
+> ```
+#### Output
+> `mq_omr_planner_status`
+> ```
+> {
+>     "_id":      <ID of entry to process in 'col_sheet'>,
+>     "module":   <Name of module>,
+>     "status":   <Either "complete" or "failed">,
+>     "name":     <Name of the sheet, for convenience>
+>     "task_id":  <See input above, used by the OMR planner to mark a task as done>
+> }
+> ```
+### Database
+
+- **Read:** One database entry for the sheet in `col_sheet`, to obtain the ID for the status update. In addition, one database entry for the aggregated result obtained via `task_id` lookup in `col_aggregated_result`.
+- **Write:** N/A
+
+### File system
+- **Read:** aligned MEI located at `../<SHEET NAME>/whole/aligned.mei`.
+- **Write:** aligned MEI located at `../<SHEET NAME>/whole/aligned.mei`.
