@@ -1,7 +1,7 @@
 On this page you can find descriptions of the OMR Pipeline modules, which is the over-arching pipeline within the [architecture](https://github.com/cakefm/crowd_task_manager/wiki#current-architecture).
 
 
-# PDF to MEI (`measure_detector`)
+# Measure Detector (`measure_detector`, `pdf_to_mei.py`)
 This module is responsible for converting a PDF into separate images and then using these images to create an MEI skeleton, using a measure detection algorithm. This is essentially the starting point of the whole pipeline. The format produced by the measure detector will be described in `<TODO>`.
 
 ## Message Queue
@@ -35,7 +35,7 @@ This module is responsible for converting a PDF into separate images and then us
 
 
 
-# Aligner (`aligner`)
+# Score Aligner (`aligner`, `aligner_mq.py`)
 The aligner takes the produced MEI skeleton, and either does nothing, or, when given a non-empty list of partial MEI files to align, it will attempt to align these to the skeleton and produced a combined result, in a similar fashion as the aggregator. It then outputs a finalized (regarding the pre-processing at least) MEI.
 
 ## Message Queue
@@ -69,7 +69,7 @@ The aligner takes the produced MEI skeleton, and either does nothing, or, when g
 
 
 
-# Slicer (`slicer`)
+# Score Segmenter (`slicer`, `slicer_mq.py `)
 The slicer takes the aligned MEI, and generates the basic units all tasks will use: slices. A slice is defined by a starting measure, an ending measure, and a score. The exact specifications of the slice and score objects can be found here `<TODO>`. This module in particular (`slicer_mq.py`) will produce slices of one measure, slices of two measures and slices of whole lines, creating corresponding cropped images based on the images generated from the PDF in the process. It also creates database entries for these slices and for the score. Note the distinction between "sheet" and "score": the sheet merely has some metadata like paths and such, while the score actually contains the score data itself, neatly organized in measures, lines and pages.
 
 ## Message Queue
@@ -100,7 +100,7 @@ The slicer takes the aligned MEI, and generates the basic units all tasks will u
 - **Write:** Images for the various slices in `../<SHEET NAME>/slices/`.
 
 
-# Score Rebuilder (`score_rebuilder`)
+# Score Assembler (`score_rebuilder`, `score_rebuilder_mq.py`)
 The score rebuilder takes the aggregated MEI snippets from user responses and updates the score with this new information, by putting it under the right measure in the score MEI, updating the file in the process.
 
 ## Message Queue
