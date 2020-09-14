@@ -1,3 +1,5 @@
+On this page you can find descriptions of the Task Pipeline modules, these will be visited and used many times per campaign, for an overview refer to the [architecture](https://github.com/cakefm/crowd_task_manager/wiki#current-architecture) diagram.
+
 # XML Aggregator (`aggregator_xml`)
 The XML Aggregator uses the submitted responses from users to some task to create a single aggregated response, by aligning the user responses to each other and then checking per XML node how many users agree. If this amount is higher than the threshold in the config for some choice, the associated node will get that corresponding value. If all nodes are considered to be final, consensus has been reached and the task is finished. The exact details on how the alignment and agreement checking is done can be found [here](https://github.com/cakefm/crowd_task_manager/wiki/Aggregator---Technical-Details).
 
