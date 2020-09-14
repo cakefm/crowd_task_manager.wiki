@@ -1,4 +1,4 @@
-For the pipeline modules all inputs/pre-conditions and outputs/post-conditions will be described. Since every pipeline module is a separate Python instance, the post-conditions mostly involve changes to either the file system or the databases. For the message queues, all messages are in JSON. Everything between `<>` is a placeholder. The names used for the queues and the collections correspond to the keys used in the (refactored) config file. Hence, collections are prefaced with `col_` and queues with `mq_`. The names used to recognize the module within the system (e.g. for status messages) are put behind the section titles between parentheses, (`like so`). Note that there are two pipelines: the "outer" pipeline which concerns campaigns/scores, and the task pipeline, of which there can be multiple per campaign/score.
+On this page you can find descriptions of the OMR Pipeline modules, which is the over-arching pipeline within the [architecture](https://github.com/cakefm/crowd_task_manager/wiki#current-architecture).
 
 
 # PDF to MEI (`measure_detector`)
