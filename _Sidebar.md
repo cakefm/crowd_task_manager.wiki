@@ -15,3 +15,4 @@
     * [Aligner](https://github.com/cakefm/crowd_task_manager/wiki/Module-descriptions-and-IO#aligner-aligner)
     * [Slicer](https://github.com/cakefm/crowd_task_manager/wiki/Module-descriptions-and-IO#slicer-slicer)
     * [Score Rebuilder](https://github.com/cakefm/crowd_task_manager/wiki/Module-descriptions-and-IO#score-rebuilder-score_rebuilder)
+  * [Task Pipeline Modules](https://github.com/cakefm/crowd_task_manager/wiki/Task-Pipeline-Modules)
