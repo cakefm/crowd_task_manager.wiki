@@ -1,5 +1,36 @@
 On this page you can find descriptions of the OMR Pipeline modules, which is the over-arching pipeline within the [architecture](https://github.com/cakefm/crowd_task_manager/wiki#current-architecture).
 
+# CE Communicator (`ce_communicator`, `ce_communicator.py`)
+The CE Communicator is essentially the connector between our system and the contributor environment (CE). It polls control actions and updates these as well. This module will initiate the pipeline when somebody uploads a sheet for processing in the CE. It can also create edit and verify tasks on the CE, and mark these as active or as completed, based on what kind of messages it obtains from its queue.
+
+## Message Queue
+### Input
+> `mq_ce_communicator`
+> ```
+> {
+>     "action":      <one of: "edit task created", "verify task created", "task active", "task completed">
+>     "_id":         <ID of the task, according to its entry in `col_task`, only for task creation actions>
+>     "identifier":  <ID of the task, according to its entry in `col_task`, only for task status actions>
+>     "status":      <one of: "ActiveActionStatus", "CompletedActionStatus", "FailedActionStatus", "PotentialActionStatus">
+>     "type":        <one of: "edit", "verify">
+> }
+> ```
+### Output
+> `mq_omr_planner`
+> ```
+> {
+>     "_id":          <ID of the created sheet entry in 'col_sheet'>,
+>     "score_name":   <Name of the sheet>
+> }
+> ```
+## Database
+
+- **Read:** Reads one from either `col_submitted_task`, `col_task` or `col_sheet`. The first one is used for keeping track of tasks submitted to the CE, so it mirrors the state of control actions and is queried wherever this information is required. The `col_task` collection is queried for retrieving the name of tasks via their ID. The `col_sheet` collection is queried in order to check which sheets from the CE we already had in the system.
+- **Write:** Writes to either `col_submitted_task` or `col_sheet`. The first one is written to or updated whenever a control action related to a task is created or updated, and `col_sheet` is written to whenever a new sheet is detected via polling.
+## File system
+
+- **Read:** N/A
+- **Write:** Creates the `../<SHEET NAME>/` directory for each new sheet that has been detected via polling, and also writes the attached PDF to `../<SHEET NAME>/<SHEET NAME>.pdf`.
 
 # Measure Detector (`measure_detector`, `pdf_to_mei.py`)
 This module is responsible for converting a PDF into separate images and then using these images to create an MEI skeleton, using a measure detection algorithm. This is essentially the first thing that happens with a received sheet. The format produced by the measure detector will be described in `<TODO>`.
