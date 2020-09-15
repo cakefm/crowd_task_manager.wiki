@@ -133,3 +133,65 @@ The score rebuilder takes the aggregated MEI snippets from user responses and up
 - **Write:** aligned MEI located at `../<SHEET NAME>/whole/aligned.mei`.
 
 
+# Github Initializer (`github_init`, `github_init_mq.py`)
+The Github Initializer creates an initial git repository locally with the required structure and OMR branch for the current campaign, and then also creates a repository on Github with the required settings for that git repository. Subsequent updates will then be pushed to this online repository to the OMR branch via the [Github Updater]() module. All details regarding repository, organization and tokens can be configured within the config (`github_user`, `github_token`, `github_organization`, `github_branch`, `github_commit_count_before_push`).
+
+## Message Queue
+### Input
+> `mq_github_init`
+> ```
+> {
+>     "name":      <name of the sheet, as stored in 'col_sheet'>
+> }
+> ```
+### Output
+> `mq_omr_planner_status`
+> ```
+> {
+>     "_id":      <ID of entry to process in 'col_sheet'>,
+>     "module":   <Name of module>,
+>     "status":   <Either "complete" or "failed">,
+>     "name":     <Name of the sheet, for convenience>
+> }
+> ```
+## Database
+
+- **Read:** One database entry for the sheet in `col_sheet`, to obtain the ID for the status update.
+- **Write:** N/A
+
+## File system
+- **Read:** aligned MEI located at `../<SHEET NAME>/whole/aligned.mei` and PDF located at `../<SHEET NAME>/whole/<SHEET NAME>.pdf`.
+- **Write:** aligned MEI located at `../<SHEET NAME>/git/aligned.mei` and PDF located at `../<SHEET NAME>/git/<SHEET NAME>.pdf`.
+
+
+# Github Updater (`github_update`, `github_update_mq.py`)
+The Github updater will update the remote repository by committing and pushing the local changes to the current MEI. It does so by copying the current MEI in the `whole` folder to the repository's folder and then creating a commit. It has a configurable push frequency (`github_commit_count_before_push`).
+
+## Message Queue
+### Input
+> `mq_github_update`
+> ```
+> {
+>     "name":      <name of the sheet, as stored in 'col_sheet'>
+> }
+> ```
+### Output
+> `mq_omr_planner_status`
+> ```
+> {
+>     "_id":      <ID of entry to process in 'col_sheet'>,
+>     "module":   <Name of module>,
+>     "status":   <Either "complete" or "failed">,
+>     "name":     <Name of the sheet, for convenience>
+> }
+> ```
+## Database
+
+- **Read:** One database entry for the sheet in `col_sheet`, to obtain the ID for the status update.
+- **Write:** N/A
+
+## File system
+- **Read:** aligned MEI located at `../<SHEET NAME>/whole/aligned.mei`.
+- **Write:** aligned MEI located at `../<SHEET NAME>/git/aligned.mei`.
+
+
