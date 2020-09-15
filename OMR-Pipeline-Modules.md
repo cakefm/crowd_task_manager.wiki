@@ -165,14 +165,15 @@ The Github Initializer creates an initial git repository locally with the requir
 
 
 # Github Updater (`github_update`, `github_update_mq.py`)
-The Github updater will update the remote repository by committing and pushing the local changes to the current MEI. It does so by copying the current MEI in the `whole` folder to the repository's folder and then creating a commit. It has a configurable push frequency (`github_commit_count_before_push`).
+The Github updater will update the remote repository by committing and pushing the local changes to the current MEI after completion of a task. It does so by copying the current MEI in the `whole` folder to the repository's folder and then creating a commit. The commit message will contain the name of the task that was completed. It has a configurable push frequency (`github_commit_count_before_push`).
 
 ## Message Queue
 ### Input
 > `mq_github_update`
 > ```
 > {
->     "name":      <name of the sheet, as stored in 'col_sheet'>
+>     "name":      <name of the sheet, as stored in 'col_sheet'>,
+>     "task_id":   <ID of the task from which we want to obtain the aggregated data/result>
 > }
 > ```
 ### Output
@@ -187,7 +188,7 @@ The Github updater will update the remote repository by committing and pushing t
 > ```
 ## Database
 
-- **Read:** One database entry for the sheet in `col_sheet`, to obtain the ID for the status update.
+- **Read:** One database entry for the sheet in `col_sheet`, to obtain the ID for the status update. In addition, one database entry for the task name obtained via `task_id` lookup in `col_task`.
 - **Write:** N/A
 
 ## File system
