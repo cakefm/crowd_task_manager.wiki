@@ -33,7 +33,7 @@ The CE Communicator is essentially the connector between our system and the cont
 - **Write:** Creates the `../<SHEET NAME>/` directory for each new sheet that has been detected via polling, and also writes the attached PDF to `../<SHEET NAME>/<SHEET NAME>.pdf`.
 
 # Measure Detector (`measure_detector`, `pdf_to_mei.py`)
-This module is responsible for converting a PDF into separate images and then using these images to create an MEI skeleton, using a measure detection algorithm. This is essentially the first thing that happens with a received sheet. The format produced by the measure detector will be described in `<TODO>`.
+This module is responsible for converting a PDF into separate images and then using these images to create an MEI skeleton, using a measure detection algorithm. This is usually the first thing that happens with a newly received sheet. The format produced by the measure detector will be described in `<TODO>`.
 
 ## Message Queue
 ### Input
