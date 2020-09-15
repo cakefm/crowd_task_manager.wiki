@@ -25,8 +25,8 @@ The CE Communicator is essentially the connector between our system and the cont
 > ```
 ## Database
 
-- **Read:** Reads one from either `col_submitted_task`, `col_task` or `col_sheet`. The first one is used for keeping track of tasks submitted to the CE, so it mirrors the state of control actions and is queried wherever this information is required. The `col_task` collection is queried for retrieving the name of tasks via their ID. The `col_sheet` collection is queried in order to check which sheets from the CE we already had in the system.
-- **Write:** Writes to either `col_submitted_task` or `col_sheet`. The first one is written to or updated whenever a control action related to a task is created or updated, and `col_sheet` is written to whenever a new sheet is detected via polling.
+- **Read:** Reads one from either `col_submitted_task`, `col_task` or `col_sheet`. The `col_submitted_task` collection is used for keeping track of tasks submitted to the CE, so it mirrors the state of control actions and is queried wherever this information is required. The `col_task` collection is queried for retrieving the name of tasks via their ID. The `col_sheet` collection is queried in order to check which sheets from the CE we already had in the system.
+- **Write:** Writes to either `col_submitted_task` or `col_sheet`. The `col_submitted_task` collection is written to or updated whenever a control action related to a task is created or updated, and `col_sheet` is written to whenever a new sheet is detected via polling.
 ## File system
 
 - **Read:** N/A
