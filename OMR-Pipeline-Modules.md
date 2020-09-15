@@ -2,7 +2,7 @@ On this page you can find descriptions of the OMR Pipeline modules, which is the
 
 
 # Measure Detector (`measure_detector`, `pdf_to_mei.py`)
-This module is responsible for converting a PDF into separate images and then using these images to create an MEI skeleton, using a measure detection algorithm. This is essentially the starting point of the whole pipeline. The format produced by the measure detector will be described in `<TODO>`.
+This module is responsible for converting a PDF into separate images and then using these images to create an MEI skeleton, using a measure detection algorithm. This is essentially the first thing that happens with a received sheet. The format produced by the measure detector will be described in `<TODO>`.
 
 ## Message Queue
 ### Input
