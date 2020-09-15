@@ -6,11 +6,10 @@ The utility modules will have more of a "free-form" description of what they do,
 
 # OMR Pipeline Modules
 
-* [PDF to MEI](https://github.com/cakefm/crowd_task_manager/wiki/Module-descriptions-and-IO#pdf-to-mei-measure_detector)
-* [Aligner](https://github.com/cakefm/crowd_task_manager/wiki/Module-descriptions-and-IO#aligner-aligner)
-* [Slicer](https://github.com/cakefm/crowd_task_manager/wiki/Module-descriptions-and-IO#slicer-slicer)
-* [Score Rebuilder](https://github.com/cakefm/crowd_task_manager/wiki/Module-descriptions-and-IO#score-rebuilder-score_rebuilder)
-
+* [Measure Detector](https://github.com/cakefm/crowd_task_manager/wiki/OMR-Pipeline-Modules#measure-detector-measure_detector-pdf_to_meipy)
+* [Score Aligner](https://github.com/cakefm/crowd_task_manager/wiki/OMR-Pipeline-Modules#score-aligner-aligner-aligner_mqpy)
+* [Score Segmenter](https://github.com/cakefm/crowd_task_manager/wiki/OMR-Pipeline-Modules#score-segmenter-slicer-slicer_mqpy-)
+* [Score Assembler](https://github.com/cakefm/crowd_task_manager/wiki/OMR-Pipeline-Modules#score-assembler-score_rebuilder-score_rebuilder_mqpy)
 # Task Pipeline Modules
 
 * [XML Aggregator](https://github.com/cakefm/crowd_task_manager/wiki/Task-Pipeline-Modules#xml-aggregator-aggregator_xml)
