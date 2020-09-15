@@ -1,7 +1,7 @@
 On this page you can find descriptions of the OMR Pipeline modules, which is the over-arching pipeline within the [architecture](https://github.com/cakefm/crowd_task_manager/wiki#current-architecture).
 
 # CE Communicator (`ce_communicator`, `ce_communicator.py`)
-The CE Communicator is essentially the connector between our system and the contributor environment (CE). It polls control actions and updates these as well. This module will initiate the pipeline when somebody uploads a sheet for processing to the CE. It can also create edit and verify tasks on the CE, and mark these as active or as completed, based on what kind of messages it obtains from its queue.
+The CE Communicator is essentially the connector between our system and the contributor environment (CE). It polls control actions and updates these as well. This module will initiate the pipeline when somebody uploads a sheet for processing to the CE. It can also create edit and verify tasks on the CE, and mark these as active or as completed, based on what kind of messages it obtains from its queue. Note that this module thus has two responsibilities: Starting a campaign based on new information polled from the CE, and creating/updating control actions for tasks within a campaign via its message queue.
 
 ## Message Queue
 ### Input
