@@ -12,10 +12,11 @@ The OMR Planner is essentially the "director" of the OMR pipeline. All other OMR
 >     "module":   <Name of module>,
 >     "status":   <Either "complete" or "failed">,
 >     "name":     <Name of the sheet, for convenience>
->     "task_id":  <Circumstantial, reference to the ID of a task as in `col_task`>
 > }
 > ```
 
+### Output
+> `mq_new_item`, `mq_aligner`, `mq_slicer`, `mq_score_rebuilder`, `mq_github_init`, `mq_github`, `mq_task_scheduler`
 
 # CE Communicator (`ce_communicator`, `ce_communicator.py`)
 The CE Communicator is essentially the connector between our system and the contributor environment (CE). It polls control actions and updates these as well. This module will initiate the pipeline when somebody uploads a sheet for processing to the CE. It can also create edit and verify tasks on the CE, and mark these as active or as completed, based on what kind of messages it obtains from its queue. Note that this module thus has two responsibilities: Starting a campaign based on new information polled from the CE, and creating/updating control actions for tasks within a campaign via its message queue.
