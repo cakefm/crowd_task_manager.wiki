@@ -1,5 +1,22 @@
 On this page you can find descriptions of the OMR Pipeline modules, which is the over-arching pipeline within the [architecture](https://github.com/cakefm/crowd_task_manager/wiki#current-architecture).
 
+# OMR Planner (`omr_planner`, `omr_planner.py`)
+The OMR Planner is essentially the "director" of the OMR pipeline. All other OMR pipeline modules communicate with it in the following way: the OMR Planner queues up tasks in their respective queues based on the status of the campaign, and the modules communicate their status back to its status queue. The OMR Planner then acts accordingly, depending on the resulting status of a task. Since this module is pretty much at the heart of the pipeline, it's the only module that has many input/output queues. Only the input queue formats will be described, as the output queues are mostly already described in the other modules below. The pipeline starts when the OMR Planner receives a message from the CE Communicator, indicating that there are new sheets to process.
+
+## Message Queue
+### Input
+> `mq_omr_planner_status`
+> ```
+> {
+>     "_id":      <ID of entry to process in 'col_sheet'>,
+>     "module":   <Name of module>,
+>     "status":   <Either "complete" or "failed">,
+>     "name":     <Name of the sheet, for convenience>
+>     "task_id":  <Circumstantial, reference to the ID of a task as in `col_task`>
+> }
+> ```
+
+
 # CE Communicator (`ce_communicator`, `ce_communicator.py`)
 The CE Communicator is essentially the connector between our system and the contributor environment (CE). It polls control actions and updates these as well. This module will initiate the pipeline when somebody uploads a sheet for processing to the CE. It can also create edit and verify tasks on the CE, and mark these as active or as completed, based on what kind of messages it obtains from its queue. Note that this module thus has two responsibilities: Starting a campaign based on new information polled from the CE, and creating/updating control actions for tasks within a campaign via its message queue.
 
@@ -151,7 +168,6 @@ The score rebuilder takes the aggregated MEI snippets from user responses and up
 >     "module":   <Name of module>,
 >     "status":   <Either "complete" or "failed">,
 >     "name":     <Name of the sheet, for convenience>
->     "task_id":  <See input above, used by the OMR planner to mark a task as done>
 > }
 > ```
 ## Database
