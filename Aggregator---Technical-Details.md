@@ -153,9 +153,9 @@ So to recap and clarify, we have three changes compared to the original:
 - Note pitch change inside chord by user 3
 - Note insertion after chord by user 1 and user 3
 
-Indeed, user 2 did not make any changes and believes the initial snippet to be correct.
+Indeed, user 2 did not make any changes and believes the initial snippet to be correct. Note how we don't have a good correspondence between the user submissions, we don't exactly know which line corresponds to which among them, because they consist of a different number of lines.
 
-What will happen next, is that the aligner will decide on a minimum cost alignment. It is smart enough to determine that moving the submissions of user 2 and user 3 down by one line at the point of insertion that user 1 made will produce an alignment with good correspondence. As a result, the submissions for user 2 and 3 will get receive a new "gap" element exactly at that spot. It will also make sure that user 2's submission is aligned to the other two, because user 2 did not insert a note after the two rests.
+To solve that problem, the aligner will decide on a minimum cost alignment. It is smart enough to determine that moving the submissions of user 2 and user 3 down by one line at the point of insertion that user 1 made will produce an alignment with good correspondence. As a result, the submissions for user 2 and 3 will get receive a new "gap" element exactly at that spot. It will also make sure that user 2's submission is aligned to the other two, because user 2 did not insert a note after the two rests.
 
 <table>
 <tr>
