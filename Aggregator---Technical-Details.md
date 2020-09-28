@@ -58,5 +58,207 @@ This is the part that will turn it into an approximation rather than a global op
 
 ### Tree builder with node consensus voting
 
+
+## Example
+Since this is a pretty big system with a lot of steps, it's nice to have some high level examples of use cases and what would happen in certain scenarios.
+
+### Scenario 1: Tasks - Three user submissions
+Say we have some arbitrary task for a single-measure slice of the full MEI, lets see what happens after three users manage to produce an output to this task. The following MEI snippet is what each user received:
+```
+<staff xml:id="staff-0000001493882169" n="1">
+    <layer xml:id="layer-0000000065736864" n="1">
+        <chord xml:id="chord-0000001651433660" dur="16" stem.dir="up">
+            <artic xml:id="artic-0000001956355049" artic="stacc" />
+            <note xml:id="note-0000000897104704" oct="4" pname="f" />
+            <note xml:id="note-0000000788785289" oct="4" pname="a" />
+        </chord>
+        <rest xml:id="rest-0000000900453194" dur="16" />
+        <rest xml:id="rest-0000000263239287" dur="8" />
+    </layer>
+</staff>
+```
+
+This piece of MEI corresponds to the first part of last measure of [this sheet](https://cdn.discordapp.com/attachments/656150376910815248/695200427490279424/IMSLP109835-PMLP30951-sibley.1802.1525.beethoven.andante.fmajor.pdf), to keep things small and readable. You can clearly see the tree structure of MEI in this, with several levels of nesting. Note that all non-descriptive attributes, such as ids (`xml:id` here), will be ignored by the system.
+
+Now, lets see what our three users have submitted:
+
+
+<table>
+<tr>
+<th>User 1</th>
+<th>User 2</th>
+<th>User 3</th>
+</tr>
+<tr>
+<td>
+<pre>
+```xml
+&lt;staff xml:id="staff-0000001493882169" n="1"&gt;
+    &lt;layer xml:id="layer-0000000065736864" n="1"&gt;
+        &lt;note xml:id="note-0000000897104705" oct="4" pname="f" /&gt;
+        &lt;chord xml:id="chord-0000001651433660" dur="16" stem.dir="up"&gt;
+            &lt;artic xml:id="artic-0000001956355049" artic="stacc" /&gt;
+            &lt;note xml:id="note-0000000897104704" oct="4" pname="f" /&gt;
+            &lt;note xml:id="note-0000000788785289" oct="4" pname="a" /&gt;
+        &lt;/chord&gt;
+        &lt;rest xml:id="rest-0000000900453194" dur="16" /&gt;
+        &lt;rest xml:id="rest-0000000263239287" dur="8" /&gt;
+        &lt;note xml:id="note-0000000897104705" dur="16" oct="4" pname="f" /&gt;
+    &lt;/layer&gt;
+&lt;/staff&gt;
+```
+</pre>
+</td>
+<td>
+<pre>
+```xml
+&lt;staff xml:id="staff-0000001493882169" n="1"&gt;
+    &lt;layer xml:id="layer-0000000065736864" n="1"&gt;
+        &lt;chord xml:id="chord-0000001651433660" dur="16" stem.dir="up"&gt;
+            &lt;artic xml:id="artic-0000001956355049" artic="stacc" /&gt;
+            &lt;note xml:id="note-0000000897104704" oct="4" pname="f" /&gt;
+            &lt;note xml:id="note-0000000788785289" oct="4" pname="a" /&gt;
+        &lt;/chord&gt;
+        &lt;rest xml:id="rest-0000000900453194" dur="16" /&gt;
+        &lt;rest xml:id="rest-0000000263239287" dur="8" /&gt;
+    &lt;/layer&gt;
+&lt;/staff&gt;
+```
+</pre>
+</td>
+<td>
+<pre>
+```xml
+&lt;staff xml:id="staff-0000001493882169" n="1"&gt;
+    &lt;layer xml:id="layer-0000000065736864" n="1"&gt;
+        &lt;chord xml:id="chord-0000001651433660" dur="16" stem.dir="up"&gt;
+            &lt;artic xml:id="artic-0000001956355049" artic="stacc" /&gt;
+            &lt;note xml:id="note-0000000897104704" oct="4" pname="g" /&gt;
+            &lt;note xml:id="note-0000000788785289" oct="4" pname="a" /&gt;
+        &lt;/chord&gt;
+        &lt;rest xml:id="rest-0000000900453194" dur="16" /&gt;
+        &lt;rest xml:id="rest-0000000263239287" dur="8" /&gt;
+        &lt;note xml:id="note-0000000897104705" dur="16" oct="4" pname="f" /&gt;
+    &lt;/layer&gt;
+&lt;/staff&gt;
+```
+</pre>
+</td>
+</tr>
+</table>
+
+As we can see, user 1 chose to insert an extra note right before the chord. Slightly harder to see, user 3 decided to change the pitch of one of the chord notes from f to g. Whether this makes sense musically or not is irrelevant for now, as we want to look at the next steps of the algorithm. Two users, user 1 and user 3 added a note right after the two rests.
+
+What will happen next, is that the aligner will decide to make a minimum cost alignment. It is clever enough to determine that, if it moves the submissions of user 2 and user 3 down by one at the point of insertion that user 1 made, the sequences on every level of the tree will have their best alignment. Since everything else remained the same, the only level of the tree that is going to change then, will be the one where the insertion occurred. As a result, the submissions for user 2 and 3 will get receive a new "gap" element exactly at that spot.
+
+<table>
+<tr>
+<th>User 1</th>
+<th>User 2</th>
+<th>User 3</th>
+</tr>
+<tr>
+<td>
+<pre>
+```xml
+&lt;staff xml:id="staff-0000001493882169" n="1"&gt;
+    &lt;layer xml:id="layer-0000000065736864" n="1"&gt;
+        &lt;note xml:id="note-0000000897104705" dur="16" oct="4" pname="f" /&gt;
+        &lt;chord xml:id="chord-0000001651433660" dur="16" stem.dir="up"&gt;
+            &lt;artic xml:id="artic-0000001956355049" artic="stacc" /&gt;
+            &lt;note xml:id="note-0000000897104704" oct="4" pname="f" /&gt;
+            &lt;note xml:id="note-0000000788785289" oct="4" pname="a" /&gt;
+        &lt;/chord&gt;
+        &lt;rest xml:id="rest-0000000900453194" dur="16" /&gt;
+        &lt;rest xml:id="rest-0000000263239287" dur="8" /&gt;
+        &lt;note xml:id="note-0000000897104705" dur="16" oct="4" pname="f" /&gt;
+    &lt;/layer&gt;
+&lt;/staff&gt;
+```
+</pre>
+</td>
+<td>
+<pre>
+```xml
+&lt;staff xml:id="staff-0000001493882169" n="1"&gt;
+    &lt;layer xml:id="layer-0000000065736864" n="1"&gt;
+        &lt;<gap/>&gt;
+        &lt;chord xml:id="chord-0000001651433660" dur="16" stem.dir="up"&gt;
+            &lt;artic xml:id="artic-0000001956355049" artic="stacc" /&gt;
+            &lt;note xml:id="note-0000000897104704" oct="4" pname="f" /&gt;
+            &lt;note xml:id="note-0000000788785289" oct="4" pname="a" /&gt;
+        &lt;/chord&gt;
+        &lt;rest xml:id="rest-0000000900453194" dur="16" /&gt;
+        &lt;rest xml:id="rest-0000000263239287" dur="8" /&gt;
+        &lt;<gap/>&gt;
+    &lt;/layer&gt;
+&lt;/staff&gt;
+```
+</pre>
+</td>
+<td>
+<pre>
+```xml
+&lt;staff xml:id="staff-0000001493882169" n="1"&gt;
+    &lt;layer xml:id="layer-0000000065736864" n="1"&gt;
+        &lt;<gap/>&gt;
+        &lt;chord xml:id="chord-0000001651433660" dur="16" stem.dir="up"&gt;
+            &lt;artic xml:id="artic-0000001956355049" artic="stacc" /&gt;
+            &lt;note xml:id="note-0000000897104704" oct="4" pname="g" /&gt;
+            &lt;note xml:id="note-0000000788785289" oct="4" pname="a" /&gt;
+        &lt;/chord&gt;
+        &lt;rest xml:id="rest-0000000900453194" dur="16" /&gt;
+        &lt;rest xml:id="rest-0000000263239287" dur="8" /&gt;
+        &lt;note xml:id="note-0000000897104705" dur="16" oct="4" pname="f" /&gt;
+    &lt;/layer&gt;
+&lt;/staff&gt;
+```
+</pre>
+</td>
+</tr>
+</table>
+
+Note that even though user 3 decided to change a note in the chord, the aligner still managed to understand that regardless of that change, this particular alignment gives the best correspondence. A more technical description closer to how the aligner thinks: the cost of introducing new gaps to indicate that new elements should be added there is higher than just corresponding the mismatching notes with each other, since the difference between them is so small. The same holds for that insertion after the two rests, where a gap element was created for user 2.
+
+Now that we have a one-to-one correspondence between all the trees, we can start voting on options. For nearly all the notes, nothing will change at all. For the other cases:
+- Insertion before chord: only the first user inserted an extra note, the other two users did not. The element that will be chosen in this case will be the gap. Gaps get filtered out at the very end, so this is equivalent to omitting that "wrongfully" inserted note.
+- Pitch change: User 3 changed the pitch of one of the chord notes, however user 1 and 2 did not make that same change, which we know thanks to our alignment which gave use the best correspondence. This means that the system will choose not to change the pitch of that note in the final result.
+- Insertion after chord: Since two users out of three indicated that this change was necessary, the change will actually be present in the final result.
+
+Thus, we end up with this tree:
+```
+<staff xml:id="staff-0000001493882169" n="1">
+    <layer xml:id="layer-0000000065736864" n="1">
+        <gap/>
+        <chord xml:id="chord-0000001651433660" dur="16" stem.dir="up">
+            <artic xml:id="artic-0000001956355049" artic="stacc" />
+            <note xml:id="note-0000000897104704" oct="4" pname="f" />
+            <note xml:id="note-0000000788785289" oct="4" pname="a" />
+        </chord>
+        <rest xml:id="rest-0000000900453194" dur="16" />
+        <rest xml:id="rest-0000000263239287" dur="8" />
+        <note xml:id="note-0000000897104705" dur="16" oct="4" pname="f" />
+    </layer>
+</staff>
+```
+
+Which will be further trimmed down to this final result:
+```
+<staff xml:id="staff-0000001493882169" n="1">
+    <layer xml:id="layer-0000000065736864" n="1">
+        <chord xml:id="chord-0000001651433660" dur="16" stem.dir="up">
+            <artic xml:id="artic-0000001956355049" artic="stacc" />
+            <note xml:id="note-0000000897104704" oct="4" pname="f" />
+            <note xml:id="note-0000000788785289" oct="4" pname="a" />
+        </chord>
+        <rest xml:id="rest-0000000900453194" dur="16" />
+        <rest xml:id="rest-0000000263239287" dur="8" />
+        <note xml:id="note-0000000897104705" dur="16" oct="4" pname="f" />
+    </layer>
+</staff>
+```
+
+Which is equivalent to how we started aside from the insertion after the two rests. It follows that the performance of the system greatly depends on the amount of user submissions. The more submissions we get for a task, the better the algorithm knows how to build the final result, because most users will submit very similar XML snippets anyway, while the alignment will take care of accounting for the minor differences and maintaining correspondence, with the goal of being to determine the most "popular" changes, that are most likely to make sense.
+
 ## Future Work
 blabla
