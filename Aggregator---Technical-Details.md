@@ -78,7 +78,9 @@ Say we have some arbitrary task for a single-measure slice of the full MEI, lets
 </staff>
 ```
 
-This piece of MEI corresponds to the first part of last measure of [this sheet](https://cdn.discordapp.com/attachments/656150376910815248/695200427490279424/IMSLP109835-PMLP30951-sibley.1802.1525.beethoven.andante.fmajor.pdf), to keep things small and readable. You can clearly see the tree structure of MEI in this, with several levels of nesting. Note that all non-descriptive attributes, such as ids (`xml:id` here), will be ignored by the system.
+This piece of MEI corresponds to the first part of last measure of [this sheet](https://cdn.discordapp.com/attachments/656150376910815248/695200427490279424/IMSLP109835-PMLP30951-sibley.1802.1525.beethoven.andante.fmajor.pdf), to keep things small and readable. You can clearly see the tree structure of MEI in this, with several levels of nesting. Note that all non-descriptive attributes, such as ids (`xml:id` here), will be ignored by the system. Here is a picture of the part of the sheet it describes, for clarity:
+
+![](https://imgur.com/a/QrBvyun)
 
 Now, lets see what our three users have submitted:
 
