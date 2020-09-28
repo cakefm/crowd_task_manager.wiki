@@ -97,7 +97,6 @@ Now, lets see what our three users have submitted:
 <tr>
 <td>
 <pre>
-```xml
 &lt;staff xml:id="staff-0000001493882169" n="1"&gt;
     &lt;layer xml:id="layer-0000000065736864" n="1"&gt;
         &lt;note xml:id="note-0000000897104705" oct="4" pname="f" /&gt;
@@ -111,12 +110,10 @@ Now, lets see what our three users have submitted:
         &lt;note xml:id="note-0000000897104706" dur="16" oct="4" pname="f" /&gt;
     &lt;/layer&gt;
 &lt;/staff&gt;
-```
 </pre>
 </td>
 <td>
 <pre>
-```xml
 &lt;staff xml:id="staff-0000001493882169" n="1"&gt;
     &lt;layer xml:id="layer-0000000065736864" n="1"&gt;
         &lt;chord xml:id="chord-0000001651433660" dur="16" stem.dir="up"&gt;
@@ -128,12 +125,10 @@ Now, lets see what our three users have submitted:
         &lt;rest xml:id="rest-0000000263239287" dur="8" /&gt;
     &lt;/layer&gt;
 &lt;/staff&gt;
-```
 </pre>
 </td>
 <td>
 <pre>
-```xml
 &lt;staff xml:id="staff-0000001493882169" n="1"&gt;
     &lt;layer xml:id="layer-0000000065736864" n="1"&gt;
         &lt;chord xml:id="chord-0000001651433660" dur="16" stem.dir="up"&gt;
@@ -146,7 +141,6 @@ Now, lets see what our three users have submitted:
         &lt;note xml:id="note-0000000897104706" dur="16" oct="4" pname="f" /&gt;
     &lt;/layer&gt;
 &lt;/staff&gt;
-```
 </pre>
 </td>
 </tr>
@@ -172,7 +166,6 @@ What will happen next, is that the aligner will decide on a minimum cost alignme
 <tr>
 <td>
 <pre>
-```xml
 &lt;staff xml:id="staff-0000001493882169" n="1"&gt;
     &lt;layer xml:id="layer-0000000065736864" n="1"&gt;
         &lt;note xml:id="note-0000000897104705" dur="16" oct="4" pname="f" /&gt;
@@ -186,12 +179,10 @@ What will happen next, is that the aligner will decide on a minimum cost alignme
         &lt;note xml:id="note-0000000897104706" dur="16" oct="4" pname="f" /&gt;
     &lt;/layer&gt;
 &lt;/staff&gt;
-```
 </pre>
 </td>
 <td>
 <pre>
-```xml
 &lt;staff xml:id="staff-0000001493882169" n="1"&gt;
     &lt;layer xml:id="layer-0000000065736864" n="1"&gt;
         &lt;gap/&gt;
@@ -205,12 +196,10 @@ What will happen next, is that the aligner will decide on a minimum cost alignme
         &lt;gap/&gt;
     &lt;/layer&gt;
 &lt;/staff&gt;
-```
 </pre>
 </td>
 <td>
 <pre>
-```xml
 &lt;staff xml:id="staff-0000001493882169" n="1"&gt;
     &lt;layer xml:id="layer-0000000065736864" n="1"&gt;
         &lt;gap/&gt;
@@ -224,7 +213,6 @@ What will happen next, is that the aligner will decide on a minimum cost alignme
         &lt;note xml:id="note-0000000897104706" dur="16" oct="4" pname="f" /&gt;
     &lt;/layer&gt;
 &lt;/staff&gt;
-```
 </pre>
 </td>
 </tr>
