@@ -156,7 +156,7 @@ So to recap and clarify, we have three changes compared to the original:
 
 Indeed, user 2 did not make any changes and believes the initial snippet to be correct.
 
-What will happen next, is that the aligner will decide to make a minimum cost alignment. It is clever enough to determine that, if it moves the submissions of user 2 and user 3 down by one at the point of insertion that user 1 made, the sequences on every level of the tree will have their best alignment. Since everything else remained the same, the only level of the tree that is going to change then, will be the one where the insertion occurred. As a result, the submissions for user 2 and 3 will get receive a new "gap" element exactly at that spot.
+What will happen next, is that the aligner will decide on a minimum cost alignment. It is smart enough to determine that moving the submissions of user 2 and user 3 down by one line at the point of insertion that user 1 made will produce an alignment with good correspondence. As a result, the submissions for user 2 and 3 will get receive a new "gap" element exactly at that spot. It will also make sure that user 2's submission is aligned to the other two, because user 2 did not insert a note after the two rests.
 
 <table>
 <tr>
