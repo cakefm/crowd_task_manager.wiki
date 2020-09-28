@@ -55,9 +55,12 @@ Since we are dealing with trees instead of sequences, we will need more than jus
 This is the part that will turn it into an approximation rather than a global optimum, because a misalignment further down the tree will not propagate back to decisions made earlier in the tree.
 
 ### Multiple tree alignment algorithm
+Since we can have multiple user submissions, we have to support multiple tree alignment as well. Multiple alignment is known to be NP-hard if the number of participating trees is unbounded, and can be prohibitively expensive to fully solve even with a limited number of trees, since all possible alignment combinations have to be checked. 
+
+For now, a simple approximation scheme for multiple alignment has been implemented, adapted to our use case of trees, called [star alignment](http://user.ceng.metu.edu.tr/~tcan/ceng465/Spring2006/Schedule/week5_review.pdf). The gist is that we find the tree with the smallest distance to all other trees, call this the center, and then align the nearest trees one at a time to it, while propagating potential gaps over all already aligned trees.
 
 ### Tree builder with node consensus voting
-
+TODO
 
 ## Example
 Since this is a pretty big system with a lot of steps, it's nice to have some high level examples of use cases and what would happen in certain scenarios.
