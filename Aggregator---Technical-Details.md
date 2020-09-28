@@ -182,7 +182,7 @@ What will happen next, is that the aligner will decide to make a minimum cost al
 ```xml
 &lt;staff xml:id="staff-0000001493882169" n="1"&gt;
     &lt;layer xml:id="layer-0000000065736864" n="1"&gt;
-        &lt;<gap/>&gt;
+        &lt;gap/&gt;
         &lt;chord xml:id="chord-0000001651433660" dur="16" stem.dir="up"&gt;
             &lt;artic xml:id="artic-0000001956355049" artic="stacc" /&gt;
             &lt;note xml:id="note-0000000897104704" oct="4" pname="f" /&gt;
@@ -190,7 +190,7 @@ What will happen next, is that the aligner will decide to make a minimum cost al
         &lt;/chord&gt;
         &lt;rest xml:id="rest-0000000900453194" dur="16" /&gt;
         &lt;rest xml:id="rest-0000000263239287" dur="8" /&gt;
-        &lt;<gap/>&gt;
+        &lt;gap/&gt;
     &lt;/layer&gt;
 &lt;/staff&gt;
 ```
@@ -201,7 +201,7 @@ What will happen next, is that the aligner will decide to make a minimum cost al
 ```xml
 &lt;staff xml:id="staff-0000001493882169" n="1"&gt;
     &lt;layer xml:id="layer-0000000065736864" n="1"&gt;
-        &lt;<gap/>&gt;
+        &lt;gap/&gt;
         &lt;chord xml:id="chord-0000001651433660" dur="16" stem.dir="up"&gt;
             &lt;artic xml:id="artic-0000001956355049" artic="stacc" /&gt;
             &lt;note xml:id="note-0000000897104704" oct="4" pname="g" /&gt;
