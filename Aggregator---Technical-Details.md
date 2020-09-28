@@ -225,7 +225,7 @@ What will happen next, is that the aligner will decide on a minimum cost alignme
 </tr>
 </table>
 
-Note that even though user 3 decided to change a note in the chord, the aligner still managed to understand that regardless of that change, this particular alignment gives the best correspondence. A more technical description closer to how the aligner thinks: the cost of introducing new gaps to indicate that new elements should be added there is higher than just corresponding the mismatching notes with each other, since the difference between them is so small. The same holds for that insertion after the two rests, where a gap element was created for user 2.
+Note that even though user 3 decided to change a note in the chord, the aligner still managed to understand that regardless of that change, this particular alignment gives the best correspondence. A more technical description closer to how the aligner thinks: the cost of introducing new gaps to indicate that new elements should be added there is higher than just corresponding the mismatching notes with each other, since the difference between them is so small (just a single attribute is different). The same holds for the insertion after the two rests, where a gap element was created for user 2.
 
 Now that we have a one-to-one correspondence between all the trees, we can start voting on options. For nearly all the notes, nothing will change at all. For the other cases:
 - Insertion before chord: only the first user inserted an extra note, the other two users did not. The element that will be chosen in this case will be the gap. Gaps get filtered out at the very end, so this is equivalent to omitting that "wrongfully" inserted note.
@@ -249,7 +249,7 @@ Thus, we end up with this tree:
 </staff>
 ```
 
-Which will be further trimmed down to this final result:
+Which will be further trimmed down to this final result by removing the gaps:
 ```
 <staff xml:id="staff-0000001493882169" n="1">
     <layer xml:id="layer-0000000065736864" n="1">
