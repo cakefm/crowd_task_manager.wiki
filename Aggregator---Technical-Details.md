@@ -60,7 +60,25 @@ Since we can have multiple user submissions for a single, ideally more than just
 For now, a simple approximation scheme for multiple alignment has been implemented, adapted to our use case of trees, called [star alignment](http://user.ceng.metu.edu.tr/~tcan/ceng465/Spring2006/Schedule/week5_review.pdf). The gist is that we find the tree with the smallest distance to all other trees, call this the center, and then align the nearest trees one at a time to it, while propagating existing gaps over the new trees.
 
 ### Tree builder with node consensus voting
-TODO
+Once we have the aligned user submissions, we essentially know that all of them will have exact the same tree structure, with as good of a correspondence as possible with the given algorithms. This being the case, we can simply iterate over all the trees simultaneously and determine for each "row" of corresponding nodes which one we should pick for the final tree.
+
+Deciding on which node to pick is slightly more complicated than just performing a majority vote, since we have to take into account that there could be minor differences between the nodes and their attributes that make the provided submissions nearly "correct", but not entirely. It would be unreasonable to expect that users will submit exact the same XML snippets; this is partially solved by the fact that we parse the XML, so things like order of attributes and other features of the data structure without any semantics will not really sit in the way. 
+
+Still, we would like submissions with minor differences to contribute to the final result meaningfully, instead of completely discarding a portion of them right away, more so because we don't exactly know what the meaning of "correct" is beforehand; the point of our system is to converge to that, and obtaining as much information from the user submissions as possible makes this much easier.
+
+We can achieve this by working with distances. We already have the methods to determine distances between nodes, since we needed such a notion of distance between nodes for the alignment algorithms. To pick the best node at some particular point in the tree, we would like to find the node that has the smallest overall distance to all other nodes. We can do this by summing up the distance to each other node for every node, and then picking the node with the smallest cumulative distance. 
+
+Obviously, when the submissions are very divided, this will not yield a good result. So in addition, we need a way to determine the quality of our decision. In a sense, we want to know whether the nodes cluster around our chosen "best" node, or are rather spread out. For this, we can look around 1 standard deviation (std) around the best node, and count what portion of the total amount of nodes is within this range regarding their cumulative distance. The idea behind it works like this, and may be somewhat counter-intuitive: 
+- The std depends on the distribution of the cumulative distances, and the cumulative distance is a measure of how close one node is to "the group". If they are all very similar, it means that the nodes are rather evenly spaced out, indicating that there is divisiveness. Thus, 1 std will amount to a very small range, and cover relatively few nodes.
+- If the cumulative distances vary wildly, it means that the nodes are rather clustered. In this case, 1 std may cover a larger range, and we may find that many nodes agree with the best node then.
+
+Here are some arguments for why we should do it like this:
+- This approach is scale-agnostic. We don't need to know anything about the absolute distances between the nodes and set arbitrary distance thresholds, we just need to set a ratio of what portion of the nodes we need to fall into this 1 std range, which is very similar to setting a threshold for a majority voting system.
+- One could argue that the downside is that we rely on having "clustering" in the user submissions, but in all honesty this is indeed exactly what we are looking for. Even if it is just single pitch attribute of a node, we would not want 5 users to all disagree about the pitch of this note. We would like at least a couple of them to agree, and this is what the given scheme facilitates really well.
+- On the "node level" it is also much more reasonable to expect identical entries than on the "tree level".
+
+Regarding the threshold, we put this to `0.6` by default, which is slightly over half, but it can be adjusted in the system's configuration. This threshold however, is per node. When building the final tree, we repeat this thresholding procedure for every node. In the end, we'll have a tree of best nodes, and for each node we will know whether consensus was reached according to this threshold. The system will keep the task open and keep collecting user submissions until each and every node in the tree has reached consensus. Only then we consider the task to be finished, which means that the snippet of MEI is ready to be put back into the measure in the MEI of the score it came from.
+
 
 ## Example
 Since this is a pretty big system with a lot of steps, it's nice to have some high level examples of use cases and what would happen in certain scenarios.
