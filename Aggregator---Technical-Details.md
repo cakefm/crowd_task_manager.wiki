@@ -103,7 +103,7 @@ Now, lets see what our three users have submitted:
         &lt;/chord&gt;
         &lt;rest xml:id="rest-0000000900453194" dur="16" /&gt;
         &lt;rest xml:id="rest-0000000263239287" dur="8" /&gt;
-        &lt;note xml:id="note-0000000897104705" dur="16" oct="4" pname="f" /&gt;
+        &lt;note xml:id="note-0000000897104706" dur="16" oct="4" pname="f" /&gt;
     &lt;/layer&gt;
 &lt;/staff&gt;
 ```
@@ -138,7 +138,7 @@ Now, lets see what our three users have submitted:
         &lt;/chord&gt;
         &lt;rest xml:id="rest-0000000900453194" dur="16" /&gt;
         &lt;rest xml:id="rest-0000000263239287" dur="8" /&gt;
-        &lt;note xml:id="note-0000000897104705" dur="16" oct="4" pname="f" /&gt;
+        &lt;note xml:id="note-0000000897104706" dur="16" oct="4" pname="f" /&gt;
     &lt;/layer&gt;
 &lt;/staff&gt;
 ```
@@ -178,7 +178,7 @@ What will happen next, is that the aligner will decide on a minimum cost alignme
         &lt;/chord&gt;
         &lt;rest xml:id="rest-0000000900453194" dur="16" /&gt;
         &lt;rest xml:id="rest-0000000263239287" dur="8" /&gt;
-        &lt;note xml:id="note-0000000897104705" dur="16" oct="4" pname="f" /&gt;
+        &lt;note xml:id="note-0000000897104706" dur="16" oct="4" pname="f" /&gt;
     &lt;/layer&gt;
 &lt;/staff&gt;
 ```
@@ -216,7 +216,7 @@ What will happen next, is that the aligner will decide on a minimum cost alignme
         &lt;/chord&gt;
         &lt;rest xml:id="rest-0000000900453194" dur="16" /&gt;
         &lt;rest xml:id="rest-0000000263239287" dur="8" /&gt;
-        &lt;note xml:id="note-0000000897104705" dur="16" oct="4" pname="f" /&gt;
+        &lt;note xml:id="note-0000000897104706" dur="16" oct="4" pname="f" /&gt;
     &lt;/layer&gt;
 &lt;/staff&gt;
 ```
@@ -244,7 +244,7 @@ Thus, we end up with this tree:
         </chord>
         <rest xml:id="rest-0000000900453194" dur="16" />
         <rest xml:id="rest-0000000263239287" dur="8" />
-        <note xml:id="note-0000000897104705" dur="16" oct="4" pname="f" />
+        <note xml:id="note-0000000897104706" dur="16" oct="4" pname="f" />
     </layer>
 </staff>
 ```
@@ -260,7 +260,7 @@ Which will be further trimmed down to this final result by removing the gaps:
         </chord>
         <rest xml:id="rest-0000000900453194" dur="16" />
         <rest xml:id="rest-0000000263239287" dur="8" />
-        <note xml:id="note-0000000897104705" dur="16" oct="4" pname="f" />
+        <note xml:id="note-0000000897104706" dur="16" oct="4" pname="f" />
     </layer>
 </staff>
 ```
