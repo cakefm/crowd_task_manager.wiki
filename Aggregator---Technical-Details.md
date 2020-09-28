@@ -149,6 +149,13 @@ Now, lets see what our three users have submitted:
 
 As we can see, user 1 chose to insert an extra note right before the chord. Slightly harder to see, user 3 decided to change the pitch of one of the chord notes from f to g. Whether this makes sense musically or not is irrelevant for now, as we want to look at the next steps of the algorithm. Two users, user 1 and user 3 added a note right after the two rests.
 
+So to recap and clarify, we have three changes compared to the original:
+- Note insertion before chord by user 1
+- Note pitch change inside chord by user 3
+- Note insertion after chord by user 1 and user 3
+
+Indeed, user 2 did not make any changes and believes the initial snippet to be correct.
+
 What will happen next, is that the aligner will decide to make a minimum cost alignment. It is clever enough to determine that, if it moves the submissions of user 2 and user 3 down by one at the point of insertion that user 1 made, the sequences on every level of the tree will have their best alignment. Since everything else remained the same, the only level of the tree that is going to change then, will be the one where the insertion occurred. As a result, the submissions for user 2 and 3 will get receive a new "gap" element exactly at that spot.
 
 <table>
