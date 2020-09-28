@@ -276,7 +276,7 @@ Which will be further trimmed down to this final result by removing the gaps:
 </staff>
 ```
 
-Which is equivalent to how we started aside from the insertion after the two rests. It follows that the performance of the system greatly depends on the amount of user submissions. The more submissions we get for a task, the better the algorithm knows how to build the final result, because most users will submit very similar XML snippets anyway, while the alignment will take care of accounting for the minor differences and maintaining correspondence, with the goal of being to determine the most "popular" changes, that are most likely to make sense.
+Which is equivalent to how we started aside from the insertion after the two rests. It follows that the performance of the system greatly depends on the amount of user submissions. The more submissions we get for a task, the better the algorithm knows how to build the final result, because most users will submit very similar XML snippets anyway, while the alignment will take care of accounting for the minor differences and maintaining correspondence, with the goal of being to determine the most "popular" changes, that are most likely to make sense. Note that for the sake of simplicity we pretended to use a majority voting scheme for choosing the right nodes here. The next example will show how our system will deal with divisiveness (e.g. what would happen if the note after the two rests has slightly different attributes between user 1 and user 3).
 
 ## Future Work
 blabla
