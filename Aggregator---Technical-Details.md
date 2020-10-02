@@ -1,5 +1,3 @@
-# Aggregator - Technical Details
-
 This article is a write-up of the technical details of the aggregator modules, with a focus on the XML aggregator. In our system we have two independent aggregator modules: one for dealing with form output data, and one for dealing with XML output data. The former works via a simple consensus voting system among all submitted form responses with a threshold for maximum allowed divisiveness, while the latter consists of a multiple tree alignment algorithm + several related algorithms and a tree builder that uses a specialized form of consensus voting for choosing a final node and for determining the divisiveness per node in the submitted responses.
 
 ## Form Aggregator
